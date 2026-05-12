@@ -41,6 +41,7 @@ export interface Budget {
   growth_factor: number;
   cost_control_factor: number;
   variability_factor: number;
+  historical_spend: number[];
   created_at: string;
   updated_at: string;
 }
