@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/saurabh-deochake/abacus-ai/pkg/storage"
 )
 
 // HandleListSpend lists spend events
