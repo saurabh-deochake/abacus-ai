@@ -1,54 +1,34 @@
 package api
 
 import (
-	"net/http"
+	"github.com/gin-gonic/gin"
+	"github.com/saurabh-deochake/abacus-ai/internal/api/handlers"
 )
 
 // Route defines an API endpoint
 type Route struct {
 	Method      string
 	Path        string
-	Handler     http.HandlerFunc
+	Handler     gin.HandlerFunc
 	Description string
 }
 
-// GetAllRoutes returns all API route definitions
-func GetAllRoutes() []Route {
-	return []Route{
-		// Spend endpoints
-		{Method: "GET", Path: "/api/v1/spend", Handler: handleListSpend, Description: "List spend events"},
-		{Method: "GET", Path: "/api/v1/spend/summary", Handler: handleSpendSummary, Description: "Get spend summary"},
-		{Method: "GET", Path: "/api/v1/spend/team/:id", Handler: handleTeamSpend, Description: "Get team spend"},
+// SetupRoutes registers all API routes on the given Gin engine
+func SetupRoutes(r *gin.Engine) {
+	r.GET("/api/v1/spend", handlers.HandleListSpend)
+	r.GET("/api/v1/spend/summary", handlers.HandleSpendSummary)
+	r.GET("/api/v1/spend/team/:id", handlers.HandleTeamSpend)
 
-		// Budget endpoints
-		{Method: "GET", Path: "/api/v1/budgets", Handler: handleListBudgets, Description: "List budgets"},
-		{Method: "POST", Path: "/api/v1/budgets", Handler: handleCreateBudget, Description: "Create budget"},
-		{Method: "PUT", Path: "/api/v1/budgets/:id", Handler: handleUpdateBudget, Description: "Update budget"},
-		{Method: "DELETE", Path: "/api/v1/budgets/:id", Handler: handleDeleteBudget, Description: "Delete budget"},
+	r.GET("/api/v1/budgets", handlers.HandleListBudgets)
+	r.POST("/api/v1/budgets", handlers.HandleCreateBudget)
+	r.PUT("/api/v1/budgets/:id", handlers.HandleUpdateBudget)
+	r.DELETE("/api/v1/budgets/:id", handlers.HandleDeleteBudget)
 
-		// Routing endpoints
-		{Method: "GET", Path: "/api/v1/routing/config", Handler: handleGetRoutingConfig, Description: "Get routing config"},
-		{Method: "PUT", Path: "/api/v1/routing/config", Handler: handleUpdateRoutingConfig, Description: "Update routing config"},
+	r.GET("/api/v1/routing/config", handlers.HandleGetRoutingConfig)
+	r.PUT("/api/v1/routing/config", handlers.HandleUpdateRoutingConfig)
 
-		// Anomaly endpoints
-		{Method: "GET", Path: "/api/v1/anomalies", Handler: handleListAnomalies, Description: "List anomalies"},
-		{Method: "POST", Path: "/api/v1/anomalies/dismiss", Handler: handleDismissAnomaly, Description: "Dismiss anomaly"},
+	r.GET("/api/v1/anomalies", handlers.HandleListAnomalies)
+	r.POST("/api/v1/anomalies/dismiss", handlers.HandleDismissAnomaly)
 
-		// Forecast endpoints
-		{Method: "POST", Path: "/api/v1/forecast/predict", Handler: handlePredictSpend, Description: "Trigger forecast"},
-	}
+	r.POST("/api/v1/forecast/predict", handlers.HandlePredictSpend)
 }
-
-// Empty handler stubs - to be implemented by backend-api agent
-func handleListSpend(w http.ResponseWriter, r *http.Request) {}
-func handleSpendSummary(w http.ResponseWriter, r *http.Request) {}
-func handleTeamSpend(w http.ResponseWriter, r *http.Request) {}
-func handleListBudgets(w http.ResponseWriter, r *http.Request) {}
-func handleCreateBudget(w http.ResponseWriter, r *http.Request) {}
-func handleUpdateBudget(w http.ResponseWriter, r *http.Request) {}
-func handleDeleteBudget(w http.ResponseWriter, r *http.Request) {}
-func handleGetRoutingConfig(w http.ResponseWriter, r *http.Request) {}
-func handleUpdateRoutingConfig(w http.ResponseWriter, r *http.Request) {}
-func handleListAnomalies(w http.ResponseWriter, r *http.Request) {}
-func handleDismissAnomaly(w http.ResponseWriter, r *http.Request) {}
-func handlePredictSpend(w http.ResponseWriter, r *http.Request) {}
