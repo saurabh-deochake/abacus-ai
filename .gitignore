@@ -83,3 +83,9 @@ Thumbs.db
 coverage/
 .coverage
 .coverage.*
+
+# OpenCode
+.opencode/
+
+# Agent files
+AGENTS.md
