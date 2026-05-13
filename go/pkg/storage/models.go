@@ -6,18 +6,18 @@ import (
 
 // SpendEvent represents a single cloud/AI resource usage event
 type SpendEvent struct {
-	ID           string    `json:"id" gorm:"primaryKey"`
-	Provider     string    `json:"provider"` // aws, gcp, datacenter
-	Service      string    `json:"service"`  // ec2, s3, gce, bigquery, etc.
-	TeamID       string    `json:"team_id"`
-	Model        string    `json:"model"` // if AI-related
-	Tokens       int64     `json:"tokens"`
-	ComputeTime  float64   `json:"compute_time"` // hours
-	CostUSD      float64   `json:"cost_usd"`
-	Region       string    `json:"region"`
-	OccurredAt   time.Time `json:"occurred_at"`
-	CreatedAt    time.Time `json:"created_at"`
-	UpdatedAt    time.Time `json:"updated_at"`
+	ID         string    `json:"id" gorm:"primaryKey"`
+	Provider   string    `json:"provider"` // aws, gcp, datacenter
+	Service    string    `json:"service"`  // ec2, s3, gce, bigquery, etc.
+	TeamID     string    `json:"team_id"`
+	Model      string    `json:"model"` // if AI-related
+	Tokens     int64     `json:"tokens"`
+	ComputeTime float64   `json:"compute_time"` // hours
+	CostUSD    float64   `json:"cost_usd"`
+	Region     string    `json:"region"`
+	OccurredAt time.Time `json:"occurred_at"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
 }
 
 // Budget represents a cloud resource budget
@@ -68,8 +68,50 @@ type Anomaly struct {
 
 // ForecastPoint represents a single point in a spend forecast
 type ForecastPoint struct {
-	Date     time.Time `json:"date"`
-	Predicted float64  `json:"predicted"`
-	UpperBound float64 `json:"upper_bound"`
-	LowerBound float64 `json:"lower_bound"`
+	ID           string    `json:"id" gorm:"primaryKey"`
+	TeamID       string    `json:"team_id"`
+	Date         time.Time `json:"date"`
+	Predicted    float64   `json:"predicted"`
+	UpperBound   float64   `json:"upper_bound"`
+	LowerBound   float64   `json:"lower_bound"`
+	CreatedAt    time.Time `json:"created_at"`
+}
+
+// BreachRecord represents a budget breach event
+type BreachRecord struct {
+	ID            string    `json:"id" gorm:"primaryKey"`
+	BudgetID      string    `json:"budget_id"`
+	Threshold     float64   `json:"threshold"`
+	SpendAtBreach float64   `json:"spend_at_breach"`
+	ActionTaken   string    `json:"action_taken"` // "allow", "warn", "block"
+	OccurredAt    time.Time `json:"occurred_at"`
+}
+
+// RoutingDecisionRecord represents a logged routing decision
+type RoutingDecisionRecord struct {
+	ID               string    `json:"id" gorm:"primaryKey"`
+	TeamID           string    `json:"team_id"`
+	RequestID        string    `json:"request_id"`
+	PromptComplexity string    `json:"prompt_complexity"` // "simple", "moderate", "complex"
+	SelectedModel    string    `json:"selected_model"`
+	CostEstimate     float64   `json:"cost_estimate"`
+	LatencyEstimate  int64     `json:"latency_estimate_ms"`
+	Reason           string    `json:"reason"`
+	BanditReward     float64   `json:"bandit_reward"`
+	OccurredAt       time.Time `json:"occurred_at"`
+}
+
+// CacheEntryRecord represents a cached LLM response
+type CacheEntryRecord struct {
+	ID            string    `json:"id" gorm:"primaryKey"`
+	Key           string    `json:"key" gorm:"uniqueIndex"`
+	PromptHash    string    `json:"prompt_hash"`
+	EmbeddingHash string    `json:"embedding_hash"`
+	Response      string    `json:"response"`
+	Model         string    `json:"model"`
+	CostUSD       float64   `json:"cost_usd"`
+	CreatedAt     time.Time `json:"created_at"`
+	TTLSeconds    int       `json:"ttl_seconds"`
+	HitCount      int       `json:"hit_count"`
+	ExpiredAt     time.Time `json:"expired_at"`
 }

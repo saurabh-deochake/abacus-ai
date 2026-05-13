@@ -2,7 +2,7 @@ package handlers
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/saurabh-deochake/abacus-ai/pkg/storage"
+	"github.com/saurabh-deochake/abacus-ai/go/pkg/storage"
 )
 
 // HandleListAnomalies lists detected anomalies
@@ -19,5 +19,11 @@ func HandleDismissAnomaly(c *gin.Context) {
 		return
 	}
 	// TODO: delegate to engine layer
+	c.JSON(200, gin.H{})
+}
+
+// HandleRunDetection runs anomaly detection on spend data
+func HandleRunDetection(c *gin.Context) {
+	// TODO: delegate to anomaly detector
 	c.JSON(200, gin.H{})
 }

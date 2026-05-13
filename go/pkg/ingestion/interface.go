@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/saurabh-deochake/abacus-ai/pkg/storage"
+	"github.com/saurabh-deochake/abacus-ai/go/pkg/storage"
 )
 
 // Provider defines the contract for cloud/AI spend data ingestion.

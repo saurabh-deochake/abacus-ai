@@ -2,7 +2,7 @@ package handlers
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/saurabh-deochake/abacus-ai/pkg/storage"
+	"github.com/saurabh-deochake/abacus-ai/go/pkg/storage"
 )
 
 // HandleListBudgets lists budgets
@@ -36,5 +36,17 @@ func HandleUpdateBudget(c *gin.Context) {
 // HandleDeleteBudget deletes a budget
 func HandleDeleteBudget(c *gin.Context) {
 	// TODO: delegate to engine layer
+	c.JSON(200, gin.H{})
+}
+
+// HandleCalculateCRB computes the Controlled Recommended Budget
+func HandleCalculateCRB(c *gin.Context) {
+	// TODO: delegate to budget engine
+	c.JSON(200, gin.H{})
+}
+
+// HandleCheckBudgetEnforcement evaluates budget enforcement
+func HandleCheckBudgetEnforcement(c *gin.Context) {
+	// TODO: delegate to budget engine
 	c.JSON(200, gin.H{})
 }
