@@ -1,4 +1,4 @@
-.PHONY: build test test-go test-python test-frontend up down migrate lint clean compose-up compose-down
+.PHONY: build test test-go test-python test-frontend up down migrate migrate-up migrate-down lint clean compose-up compose-down
 
 # Build
 build:
@@ -32,6 +32,18 @@ compose-down:
 # Migration
 migrate:
 	./scripts/migrate.sh
+
+migrate-up:
+	@for f in $$(ls migrations/*.up.sql | sort); do \
+		echo "Running $$f..."; \
+		docker exec -i abacus-ai-postgres-1 psql -U abacus -d abacus < $$f || true; \
+	done
+
+migrate-down:
+	@for f in $$(ls migrations/*.down.sql | sort -r); do \
+		echo "Rolling back $$f..."; \
+		docker exec -i abacus-ai-postgres-1 psql -U abacus -d abacus < $$f || true; \
+	done
 
 # Lint
 lint:

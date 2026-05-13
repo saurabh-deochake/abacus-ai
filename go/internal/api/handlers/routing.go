@@ -2,7 +2,7 @@ package handlers
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/saurabh-deochake/abacus-ai/pkg/storage"
+	"github.com/saurabh-deochake/abacus-ai/go/pkg/storage"
 )
 
 // HandleGetRoutingConfig returns the current routing configuration
@@ -19,5 +19,17 @@ func HandleUpdateRoutingConfig(c *gin.Context) {
 		return
 	}
 	// TODO: delegate to engine layer
+	c.JSON(200, gin.H{})
+}
+
+// HandleRouteRequest makes a routing decision for an incoming request
+func HandleRouteRequest(c *gin.Context) {
+	// TODO: delegate to routing engine
+	c.JSON(200, gin.H{})
+}
+
+// HandleBanditStats returns bandit algorithm statistics
+func HandleBanditStats(c *gin.Context) {
+	// TODO: delegate to bandit
 	c.JSON(200, gin.H{})
 }
