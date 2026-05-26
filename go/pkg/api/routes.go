@@ -13,38 +13,38 @@ type Route struct {
 	Description string
 }
 
-// SetupRoutes registers all API routes on the given Gin engine
-func SetupRoutes(r *gin.Engine) {
+// SetupRoutes registers all API routes on the given Gin engine with the provided app services.
+func SetupRoutes(r *gin.Engine, app handlers.App) {
 	// Spend endpoints
-	r.GET("/api/v1/spend", handlers.HandleListSpend)
-	r.GET("/api/v1/spend/summary", handlers.HandleSpendSummary)
-	r.GET("/api/v1/spend/team/:id", handlers.HandleTeamSpend)
+	r.GET("/api/v1/spend", handlers.HandleListSpend(app.Spend))
+	r.GET("/api/v1/spend/summary", handlers.HandleSpendSummary(app.Spend))
+	r.GET("/api/v1/spend/team/:id", handlers.HandleTeamSpend(app.Spend))
 
 	// Budget endpoints
-	r.GET("/api/v1/budgets", handlers.HandleListBudgets)
-	r.POST("/api/v1/budgets", handlers.HandleCreateBudget)
-	r.PUT("/api/v1/budgets/:id", handlers.HandleUpdateBudget)
-	r.DELETE("/api/v1/budgets/:id", handlers.HandleDeleteBudget)
-	r.POST("/api/v1/budgets/:id/calculate", handlers.HandleCalculateCRB)
-	r.POST("/api/v1/budgets/:id/check-enforcement", handlers.HandleCheckBudgetEnforcement)
+	r.GET("/api/v1/budgets", handlers.HandleListBudgets(app.Budget))
+	r.POST("/api/v1/budgets", handlers.HandleCreateBudget(app.Budget))
+	r.PUT("/api/v1/budgets/:id", handlers.HandleUpdateBudget(app.Budget))
+	r.DELETE("/api/v1/budgets/:id", handlers.HandleDeleteBudget(app.Budget))
+	r.POST("/api/v1/budgets/:id/calculate", handlers.HandleCalculateCRB(app.Budget))
+	r.POST("/api/v1/budgets/:id/check-enforcement", handlers.HandleCheckBudgetEnforcement(app.Budget))
 
 	// Routing endpoints
-	r.GET("/api/v1/routing/config", handlers.HandleGetRoutingConfig)
-	r.PUT("/api/v1/routing/config", handlers.HandleUpdateRoutingConfig)
-	r.POST("/api/v1/routing/decide", handlers.HandleRouteRequest)
-	r.GET("/api/v1/routing/bandit/stats", handlers.HandleBanditStats)
+	r.GET("/api/v1/routing/config", handlers.HandleGetRoutingConfig(app.Routing))
+	r.PUT("/api/v1/routing/config", handlers.HandleUpdateRoutingConfig(app.Routing))
+	r.POST("/api/v1/routing/decide", handlers.HandleRouteRequest(app.Routing))
+	r.GET("/api/v1/routing/bandit/stats", handlers.HandleBanditStats(app.Routing))
 
 	// Anomaly endpoints
-	r.GET("/api/v1/anomalies", handlers.HandleListAnomalies)
-	r.POST("/api/v1/anomalies/dismiss", handlers.HandleDismissAnomaly)
-	r.POST("/api/v1/anomalies/run-detection", handlers.HandleRunDetection)
+	r.GET("/api/v1/anomalies", handlers.HandleListAnomalies(app.Anomaly))
+	r.POST("/api/v1/anomalies/dismiss", handlers.HandleDismissAnomaly(app.Anomaly))
+	r.POST("/api/v1/anomalies/run-detection", handlers.HandleRunDetection(app.Anomaly))
 
 	// Forecast endpoints
-	r.POST("/api/v1/forecast/predict", handlers.HandlePredictSpend)
-	r.GET("/api/v1/forecast/:id", handlers.HandleGetForecast)
+	r.POST("/api/v1/forecast/predict", handlers.HandlePredictSpend(app.Forecast))
+	r.GET("/api/v1/forecast/:id", handlers.HandleGetForecast(app.Forecast))
 
 	// Cache endpoints
-	r.POST("/api/v1/cache/store", handlers.HandleCacheStore)
-	r.POST("/api/v1/cache/retrieve", handlers.HandleCacheRetrieve)
-	r.GET("/api/v1/cache/stats", handlers.HandleCacheStats)
+	r.POST("/api/v1/cache/store", handlers.HandleCacheStore(app.CacheSvc))
+	r.POST("/api/v1/cache/retrieve", handlers.HandleCacheRetrieve(app.CacheSvc))
+	r.GET("/api/v1/cache/stats", handlers.HandleCacheStats(app.CacheSvc))
 }

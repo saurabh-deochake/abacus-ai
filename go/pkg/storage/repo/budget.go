@@ -15,10 +15,17 @@ func NewBudgetRepo(db *gorm.DB) *BudgetRepo {
 	return &BudgetRepo{db: db}
 }
 
-// List retrieves all budgets.
-func (r *BudgetRepo) List() ([]storage.Budget, error) {
+// List retrieves budgets with optional team_id/period filters.
+func (r *BudgetRepo) List(teamID, period string) ([]storage.Budget, error) {
 	var budgets []storage.Budget
-	if err := r.db.Find(&budgets).Error; err != nil {
+	query := r.db.Model(&storage.Budget{})
+	if teamID != "" {
+		query = query.Where("team_id = ?", teamID)
+	}
+	if period != "" {
+		query = query.Where("period = ?", period)
+	}
+	if err := query.Order("created_at DESC").Find(&budgets).Error; err != nil {
 		return nil, err
 	}
 	return budgets, nil
