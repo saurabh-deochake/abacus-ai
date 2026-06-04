@@ -7,6 +7,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/nats-io/nats.go v1.52.0
 	gorm.io/driver/postgres v1.6.0
+	gorm.io/driver/sqlite v0.5.3
 	gorm.io/gorm v1.25.10
 )
 
