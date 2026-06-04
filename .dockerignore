@@ -1,0 +1,14 @@
+node_modules/
+go/bin/
+go/*_test.go
+*.pyc
+__pycache__/
+.python-version
+.git/
+.github/
+.opencode/
+.venv/
+.env
+*.md
+migrations/
+.DS_Store

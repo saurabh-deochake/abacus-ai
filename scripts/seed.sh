@@ -4,6 +4,16 @@ set -e
 echo "Seeding database with mock data..."
 
 psql -h ${DB_HOST:-postgres} -p ${DB_PORT:-5432} -U ${DB_USER:-abacus} -d ${DB_NAME:-abacus} <<EOF
+-- Ensure teams table exists (migration 004 creates this)
+CREATE TABLE IF NOT EXISTS teams (
+    id VARCHAR(50) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+EOF
+
+psql -h ${DB_HOST:-postgres} -p ${DB_PORT:-5432} -U ${DB_USER:-abacus} -d ${DB_NAME:-abacus} <<EOF
 -- Seed teams
 INSERT INTO teams (id, name) VALUES
   ('team-1', 'Engineering'),
