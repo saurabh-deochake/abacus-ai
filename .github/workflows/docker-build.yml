@@ -7,24 +7,45 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tags }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Set Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: abacus-ai/server
+          tags: |
+            type=sha,prefix=
+            type=raw,value=latest
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build Go server
+      - name: Build and push Go server
         uses: docker/build-push-action@v5
         with:
           context: .
           file: ./Dockerfile
-          push: false
-          tags: abacus-ai-server:latest
+          push: true
+          tags: |
+            abacus-ai/server:${{ steps.meta.outputs.tags }}
+            abacus-ai/server:latest
 
-      - name: Build frontend
+      - name: Build and push frontend
         uses: docker/build-push-action@v5
         with:
           context: .
           file: ./Dockerfile.frontend
-          push: false
-          tags: abacus-ai-frontend:latest
+          push: true
+          tags: |
+            abacus-ai/frontend:${{ steps.meta.outputs.tags }}
+            abacus-ai/frontend:latest
